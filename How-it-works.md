@@ -2,17 +2,18 @@
 
 Every episode (a film counts as one) goes through the same stages, and the web page shows the current one as a chip:
 
-| Shown as        | What happens                                                                                    |
-| --------------- | ----------------------------------------------------------------------------------------------- |
-| Creating links  | Each hoster link goes to Debrid-Link, which answers with a direct download link.                |
-| Downloading     | The archive parts are fetched into `archives/`. An interrupted part continues where it stopped. |
-| Unpacking       | 7-Zip looks at the archive, finds the password and unpacks it into `output/`.                   |
-| Password needed | None of the known passwords opens the archive. The episode waits until you enter one.           |
-| Sorting files   | The video and its `.nfo` are moved out of `output/` and renamed.                                |
-| Done            | The files are in place.                                                                         |
-| Failed          | Something went wrong, and the episode shows what. **Retry** starts it again.                    |
-| Canceled        | The episode was canceled. **Retry** starts it again.                                            |
-| Paused          | The download was paused. **Resume** carries on.                                                 |
+| Shown as        | What happens                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------- |
+| Creating links  | Each hoster link goes to Debrid-Link, which answers with a direct download link.                  |
+| Downloading     | The archive parts are fetched into `archives/`. An interrupted part continues where it stopped.   |
+| Downloaded      | Only when unpacking was switched off for the download: the parts are on disk, **Unpack** goes on. |
+| Unpacking       | 7-Zip looks at the archive, finds the password and unpacks it into `output/`.                     |
+| Password needed | None of the known passwords opens the archive. The episode waits until you enter one.             |
+| Sorting files   | The video, its `.nfo` and an `info.txt` are moved out of `output/` and renamed.                   |
+| Done            | The files are in place.                                                                           |
+| Failed          | Something went wrong, and the episode shows what. **Retry** starts it again.                      |
+| Canceled        | The episode was canceled. **Retry** starts it again.                                              |
+| Paused          | The download was paused. **Resume** carries on.                                                   |
 
 A few rules follow from that:
 - Links are created one after the other, with the pause `Debrid_Request_Delay` between two requests. An episode starts

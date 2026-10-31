@@ -7,7 +7,7 @@ film, and it
 - creates the direct download links with [Debrid-Link](https://debrid-link.com/premium),
 - downloads the archive parts (several at a time, with live progress),
 - unpacks them with 7-Zip, trying your default passwords before it asks you,
-- renames the video (and its `.nfo`) after the episode or the film and puts both into a folder named after the show.
+- renames the video (and its `.nfo` and `info.txt`) after the episode or the film and puts them into a folder named after the show.
 
 Everything stays local: there is no account, no login and no database. 7-Zip is part of the image, so Docker is the
 only thing you have to install.
