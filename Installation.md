@@ -4,8 +4,7 @@
 - [Docker](https://docs.docker.com/get-docker/) with Compose v2 (the `docker compose` command): Docker Desktop on
   Windows and macOS, or Docker Engine on Linux. The image exists for `linux/amd64`, `linux/arm64` and `linux/arm/v7`,
   so it also runs on a Raspberry Pi 2 or newer, with a 32-bit or a 64-bit system.
-- [Debrid-Link Premium](https://debrid-link.com/premium) and a private API key from
-  [debrid-link.com/webapp/apikey](https://debrid-link.com/webapp/apikey).
+- [Debrid-Link Premium](https://debrid-link.com/premium) and an [API key](https://debrid-link.com/webapp/apikey).
 - Free disk space of about twice the size of what you download: the archives stay until everything is unpacked and
   sorted.
 
