@@ -34,8 +34,6 @@ as user `1000`, could not write into it.
 
 Next to it, create the file `docker-compose.yaml`:
 ```yaml
-name: AniLink
-
 services:
   anilink:
     image: mcmodersd/anilink-downloader:latest
