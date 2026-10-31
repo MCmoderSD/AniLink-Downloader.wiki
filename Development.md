@@ -2,11 +2,15 @@
 
 | Part     | Address               | Needs                                                             |
 | -------- | --------------------- | ----------------------------------------------------------------- |
-| Backend  | http://localhost:5088 | The .NET 10 SDK and an installed [7-Zip](https://www.7-zip.org/). |
+| Backend  | http://localhost:5000 | The .NET 10 SDK and an installed [7-Zip](https://www.7-zip.org/). |
 | Frontend | http://localhost:4200 | Node 26. Forwards `/api` and `/health` to the backend.            |
 
+Both ports are fixed: the backend gets 5000 from `backend/AniLink.Api/Properties/launchSettings.json`, the frontend
+uses 4200, and `frontend/proxy.conf.json` points at 5000. On macOS, the AirPlay Receiver can occupy port 5000; switch
+it off in the system settings, or change the port in those two files.
+
 ```bash
-# Backend, on http://localhost:5088
+# Backend, on http://localhost:5000
 cd backend/AniLink.Api
 dotnet run
 ```
