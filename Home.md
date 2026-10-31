@@ -12,7 +12,7 @@ film, and it
 Everything stays local: there is no account, no login and no database. 7-Zip is part of the image, so Docker is the
 only thing you have to install.
 
-New here? The [README](https://github.com/MCmoderSD/AniLink-Downloader#quick-start) has the quick start in five lines.
+New here? The [README](https://github.com/MCmoderSD/AniLink-Downloader#quick-start) has the quick start.
 
 ## Pages
 

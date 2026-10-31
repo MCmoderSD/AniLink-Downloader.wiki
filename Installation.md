@@ -27,26 +27,48 @@ on Docker Hub and as `ghcr.io/mcmodersd/anilink-downloader` on GitHub. These tag
 The compose file uses `latest`. To stay on a version, change the `image:` line, for example to
 `mcmodersd/anilink-downloader:3`.
 
-### 1. Get the compose file and create the downloads folder
-```bash
-mkdir anilink && cd anilink
-curl -O https://raw.githubusercontent.com/MCmoderSD/AniLink-Downloader/master/docker-compose.yaml
-curl -o .env https://raw.githubusercontent.com/MCmoderSD/AniLink-Downloader/master/.env.example
-mkdir downloads
+### 1. Create the folder and the compose file
+Create a folder, for example `anilink`, with an empty folder `downloads` inside it. Create the `downloads` folder
+yourself, before the first start. On Linux, Docker would otherwise create it for `root`, and the container, which runs
+as user `1000`, could not write into it.
+
+Next to it, create the file `docker-compose.yaml`:
+```yaml
+name: AniLink
+
+services:
+  anilink:
+    image: mcmodersd/anilink-downloader:latest
+    container_name: AniLink-Downloader
+    restart: unless-stopped
+    pull_policy: always
+    user: 1000:1000
+    build: .
+    environment:
+      Concurrent_Downloads: 3
+      Debrid_Request_Delay: 500
+      Debrid_ApiKey: ${DEBRID_API_KEY}
+      Archive_Password_0: ${ARCHIVE_PASSWORD_0:-}
+      Archive_Password_1: ${ARCHIVE_PASSWORD_1:-}
+    ports:
+      - 8080:8080/tcp
+    volumes:
+      - ./downloads:/downloads
+
+networks:
+  default:
+    name: AniLink-Network
 ```
-In Windows PowerShell write `curl.exe` instead of `curl` (there, `curl` is an alias of another command), or download
-the two files by hand.
+The `build: .` line is only used when you build the image yourself (B) and can stay as it is. What the settings in
+this file mean is described on the [Configuration](Configuration) page.
 
-The compose file also contains a `build: .` line. It is only used when you build the image yourself (B) and can stay
-as it is.
-
-Create the `downloads` folder yourself, before the first start. On Linux, Docker would otherwise create it for
-`root`, and the container, which runs as user `1000`, could not write into it.
-
-### 2. Fill in `.env`
+### 2. Create `.env`
+Next to it, create the file `.env` with your key. The default archive passwords are optional:
 ```dotenv
 DEBRID_API_KEY=your-api-key
+
 ARCHIVE_PASSWORD_0=www.example.org
+ARCHIVE_PASSWORD_1=
 ```
 
 ### 3. Start it
