@@ -27,6 +27,19 @@ With more than one episode, every row also has its own buttons: **Unpack**, **Re
 **Cancel** and **Remove** ask first. **Resume** on the card also carries on an episode that was paused on its own.
 Removing the last episode removes the whole download. Finished files stay on disk.
 
+## On a phone
+The page is laid out for a phone as well as for a desktop, and its buttons are large enough for a finger. What differs
+from the description above:
+- The buttons of a download share its width, and the switch **Unpack when downloaded** is a row of its own.
+- In the details, an episode keeps its name and state on the first line. The second line has *N parts* on the left and
+  the buttons of the episode on the right. The first of them, a box with an arrow, is the setting **Unpack when
+  downloaded** of that episode: it is lit while the episode is unpacked once it is downloaded.
+- A part is one line: its file name, cut in the middle so that the end (`.part2.rar`) stays readable, the share that has
+  arrived, and a symbol for its state: a clock (*Waiting for link*), two arrows in a circle (*Creating link*), a chain
+  link (*Link ready*), an arrow in a circle (*Downloading*), a check mark (*Downloaded*) or an exclamation mark
+  (*Failed*).
+- When the phone has been asleep, the list is read again as soon as the page is shown again, so it is current at once.
+
 ## Starting a download
 **New download** takes:
 

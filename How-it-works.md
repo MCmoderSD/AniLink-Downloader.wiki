@@ -22,6 +22,8 @@ A few rules follow from that:
 - As many archives are unpacked at the same time as the server has CPU threads, because 7-Zip unpacks one archive on one
   thread. An episode that finds every place taken waits for one. This is not a setting, and a Docker CPU limit lowers
   it.
+- After sorting, the files of no use are deleted: `.md5`, `.download`, `.url` and `.uri` files, and an image that is
+  named like the video (see [What ends up on disk](Usage#what-ends-up-on-disk)).
 - When every episode is done, `archives/` and `output/` are removed (see
   [What ends up on disk](Usage#what-ends-up-on-disk)).
 

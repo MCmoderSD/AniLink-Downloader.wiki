@@ -10,7 +10,8 @@ film, and it
 - renames the video (and its `.nfo` and `info.txt`) after the episode or the film and puts them into a folder named after the show.
 
 Everything stays local: there is no account, no login and no database. 7-Zip is part of the image, so Docker is the
-only thing you have to install.
+only thing you have to install. The web page is laid out for a phone as well as for a desktop, so you can follow and
+manage the downloads from your phone, too.
 
 New here? The [README](https://github.com/MCmoderSD/AniLink-Downloader#quick-start) has the quick start.
 

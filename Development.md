@@ -31,8 +31,11 @@ cd frontend
 npm ci
 npm start
 ```
-`npm run build` is the check that the frontend compiles, `dotnet build backend/AniLink.slnx` the one for the backend,
-and `docker compose build` the one for the image.
+`npm run build` is the check that the frontend compiles. It also writes a `.br` and a `.gz` file next to every text
+file of the build (`frontend/scripts/precompress.mjs`), compressed once at the highest level, and the backend serves
+them to a browser that accepts them. With `ng build` alone, the backend sends the plain files and compresses them on the
+fly at a low level. `dotnet build backend/AniLink.slnx` is the check for the backend, and `docker compose build` the one
+for the image.
 
 ## What is where
 
@@ -40,6 +43,7 @@ and `docker compose build` the one for the image.
 | ---------------------- | -------------------------------------------------------------------- |
 | `backend/AniLink.Api/` | The .NET API: controllers call services, services call repositories. |
 | `frontend/`            | The Angular web page (Angular Material, signals).                    |
+| `frontend/scripts/`    | Compresses the build once for the server; `npm run build` runs it.   |
 | `Dockerfile`           | Builds both and bundles 7-Zip into one image.                        |
 | `docker-compose.yaml`  | How the container is started.                                        |
 | `.env.example`         | The template for `.env`.                                             |
