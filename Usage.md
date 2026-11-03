@@ -114,8 +114,10 @@ Inside `archives/` and `output/`, a season has a folder per episode (`1`, `2`, â
 Characters that file systems do not allow (`\ / : * ? " < > |`) become `-` in the folder name. Each archive must hold
 exactly one `.mkv` or `.mp4`; its `.nfo` is taken along when there is one, and so is a file named `info.txt` (in any
 case, like `Info.TXT`), which is named after the episode or the film like the `.nfo`. Files ending in `.md5`,
-`.download`, `.url` or `.uri` are deleted without a notice. Any other text file, and an `info.txt` that exists twice in
-one archive, counts as an unexpected file: see below.
+`.download`, `.url` or `.uri` are deleted without a notice, and so is an image (`.jpg`, `.jpeg`, `.png` or `.webp`)
+that has the same name as the video, apart from the extension (upper and lower case do not matter), such as a cover
+`Some Film.jpg` next to `Some Film.mkv`. Any other text file, any image with another name, and an `info.txt` that
+exists twice in one archive count as unexpected files: see below.
 
 What is deleted, and when:
 - **An episode that is unpacked and sorted** loses its archive and its folder in `output/` at once. It does not wait
