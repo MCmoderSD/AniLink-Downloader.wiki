@@ -17,7 +17,9 @@ for the download (size, speed and time left). Below them are the folder it is sa
 | Remove         | always                             | Drops it from the list after asking (stops it if it runs). Files stay. |
 | Show details   | always                             | Opens a row per episode, its parts and the activity log.               |
 
-**Show details** lists every episode with its own bar and stage. A click on *N parts* shows the files of that episode
+**Show details** lists every episode with its own bar and stage. While an episode is being unpacked, its bar also shows
+the time left. 7-Zip reports only the percentage, so the time is worked out from how that percentage moved during the
+last 30 seconds. It appears after a few seconds, and an episode that waits for a free unpacking place has none. A click on *N parts* shows the files of that episode
 with their state (*Waiting for link*, *Creating link*, *Link ready*, *Downloading*, *Downloaded* or *Failed*) and how
 much has arrived. Below the episodes, the activity log keeps the latest messages. Finished files and problems also
 show up as notes in the corner. If the server cannot be reached, an amber strip under the top bar says so on every page.
