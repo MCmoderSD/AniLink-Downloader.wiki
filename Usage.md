@@ -51,7 +51,7 @@ from the description above:
 | Name                   | both       | Becomes the folder, and the file name of a film.                                         |
 | Season format          | Season     | The text in front of the episode number, e.g. `Frieren.S01E`. Found automatically.       |
 | Season                 | Season     | The number of the folder (`01`). Read from the format, editable.                         |
-| Links                  | both       | One per line, in any order.                                                              |
+| Links                  | both       | One per line, in any order. A text file can be dropped on the field.                     |
 | Password               | both       | Optional. Tried before the default passwords.                                            |
 | Unpack when downloaded | both       | On by default. Off: see [Downloading without unpacking](#downloading-without-unpacking). |
 
@@ -59,6 +59,14 @@ While you type, the page checks the links and shows which episodes and parts it 
 and `https` links count. Duplicates and empty lines are dropped, and `.html` at the end of a link is not part of the
 file name. The part number comes from `part1`, `part01` or an old-style ending such as `.r00`. For a *Season* with a
 format, the number after it decides which episode a link belongs to. A *Movie* puts all links into one release.
+
+Instead of pasting, drag a text file onto the links field. Every `http` and `https` link in the file is added below
+the links that are already there, whatever else the file holds (headings, comments, text around a link). Links that
+are in the field already are skipped, and so is the same link with `http` instead of `https`, or with the host in
+other capitals, so the same file can be dropped twice. Several files can be dropped at once. A note in the corner
+says how many links were added, or that the file held no links, only links that were there already, is larger than
+the limit for links below, or would make the field longer than that limit; the field stays as it is in the last two
+cases. Dragging needs a mouse or a trackpad; on a phone, paste the links.
 
 A download only starts when every link can be assigned. If one cannot, the page says which. It also refuses a second
 download into a folder that is still being filled.
@@ -69,7 +77,7 @@ Limits that keep names inside what file systems allow:
 | ------------- | -------------------- | -------------------------------------------------------------------------------------- |
 | Name          | 251 bytes in UTF-8   | A file name may have 255 bytes, and `.mkv` or `.nfo` needs 4 of them.                  |
 | Season format | 255 characters       | The length of a file name.                                                             |
-| Links         | 1,000,000 characters | About 7,700 links of the usual length (960 episodes with 8 parts). Split larger lists. |
+| Links         | 5,000,000 characters | About 39,000 links of the usual length (4,900 episodes with 8 parts). It is also the most that always fits the 30 MB a request may have. A list that size needs about 700 MB of memory while its links are created. Split larger lists. |
 | Password      | 127 characters       | The longest password RAR allows.                                                       |
 
 Plain letters are one byte each, accented ones two, and most Japanese characters three. The page counts for you and
