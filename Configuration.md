@@ -23,7 +23,10 @@ The rest is written into the compose file itself. Change it there if you need to
 | `Concurrent_Downloads` | `3`         | 1 to the thread count | How many archive parts are downloaded at the same time.        |
 | `user`                 | `1000:1000` | `uid:gid`             | The user the container runs as, and so the owner of the files. |
 
-- **`Debrid_Request_Delay`**: raise it if Debrid-Link flags the account for flooding.
+- **`Debrid_Request_Delay`**: raise it if Debrid-Link flags the account for flooding. Creating one link takes the delay
+  or the time Debrid-Link needs to answer, whichever is longer. The time left that the Debrid links bar shows is
+  worked out from how long the last minute of links took. It also counts the links of other downloads that are in
+  front of it, because all downloads share one queue.
 - **`Concurrent_Downloads`**: counts archive parts, not episodes. The upper limit is the number of threads the server
   has, which is the number of CPUs available to the container and follows a Docker CPU limit. A higher value is lowered
   to that number, and the log says so.

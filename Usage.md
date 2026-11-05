@@ -2,8 +2,8 @@
 
 ## The Downloads page
 Every download is a card with its name, the number of episodes, a status (*Running*, *Paused*, *Password needed*,
-*Failed*, *Canceled* or *Done*), a bar for the Debrid-Link creation and a bar for the download (size, speed and time
-left). Below them are the folder it is saved to and the buttons:
+*Failed*, *Canceled* or *Done*), a bar for the Debrid-Link creation (how many links exist and the time left) and a bar
+for the download (size, speed and time left). Below them are the folder it is saved to and the buttons:
 
 | Button         | Shown when                         | What it does                                                           |
 | -------------- | ---------------------------------- | ---------------------------------------------------------------------- |
