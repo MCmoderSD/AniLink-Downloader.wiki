@@ -53,15 +53,21 @@ The version lives in three files that have to agree: `<Version>` in `backend/Ani
 `version` in `frontend/package.json` and `frontend/package-lock.json`. `npm version X.Y.Z --no-git-tag-version` in
 `frontend/` sets the last two. The workflow reads all three and stops if they differ.
 
-To release, raise the version in all three and start the title of the commit, or of the pull request, with `Release`
-and the version: `Release X.Y.Z - what changed`. When it reaches `master`, GitHub Actions publishes `X.Y.Z`, `X.Y`, `X`
-and `latest`, and sets the git tag `X.Y.Z`. The number in the title has to be the version in the files, and a version
-can be released only once. Every other push to `master` publishes `edge` and nothing else. A pre-release such as
+To release, raise the version in all three and merge that change into the default branch (`master`). Then tag the
+newest commit of that branch with the version, without a `v` in front, and push the tag. That is the merge commit of the
+release, unless something was merged after it.
+```bash
+git switch master
+git pull
+git tag -a X.Y.Z -m "AniLink-Downloader X.Y.Z"
+git push origin X.Y.Z
+```
+The tag starts GitHub Actions. It stops unless the tag is exactly the version in the files, the tagged commit is the
+newest commit of the default branch and the version has not been released before. Then it publishes `X.Y.Z`, `X.Y`,
+`X` and `latest`. Every push to the default branch publishes `edge` and nothing else. A pre-release such as
 `X.Y.Z-rc.1` gets only its own tag.
 
-Merge the pull request with *Create a merge commit* or *Squash and merge*. With *Rebase and merge*, only the title of
-the last commit counts.
-
-If the title was forgotten, the release can be started by hand: **Actions** → **Docker Build & Push** →
-**Run workflow**, on `master`, with **release** ticked. It publishes the version in the files as a release, exactly as
-if the title had said so, as long as that version has not been released before.
+A version is released only once: if the image `X.Y.Z` is on Docker Hub, a run for that version stops, whatever the tag
+points to. If a run stops before anything is published, fix the cause and use **Re-run failed jobs**, or delete the tag
+with `git push origin --delete X.Y.Z` and tag the newest commit again. Once the images are out, raise the version for
+the next fix.
