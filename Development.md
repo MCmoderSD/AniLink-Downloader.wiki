@@ -14,8 +14,8 @@ it off in the system settings, or change the port in those two files.
 cd backend/AniLink.Api
 dotnet run
 ```
-Put the API key into `backend/AniLink.Api/appsettings.Local.json` (git-ignored; user secrets and environment variables
-such as `Debrid_ApiKey` work too):
+Put the API key into `backend/AniLink.Api/appsettings.Local.json` (git-ignored; environment variables such as
+`Debrid_ApiKey` work too):
 ```json
 {
   "DebridLink": { "ApiKey": "your-api-key" },
