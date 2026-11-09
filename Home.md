@@ -11,7 +11,8 @@ film, and it
 
 Everything stays local: there is no account, no login and no database. 7-Zip is part of the image, so Docker is the
 only thing you have to install. The web page is laid out for a phone as well as for a desktop, so you can follow and
-manage the downloads from your phone, too.
+manage the downloads from your phone, too. Decoding a DLC file is the one exception to everything staying local: its
+key part is sent to the JDownloader key service.
 
 New here? The [README](https://github.com/MCmoderSD/AniLink-Downloader#quick-start) has the quick start.
 

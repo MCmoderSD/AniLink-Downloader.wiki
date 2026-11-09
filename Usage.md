@@ -60,6 +60,11 @@ and `https` links count. Duplicates and empty lines are dropped, and `.html` at 
 file name. The part number comes from `part1`, `part01` or an old-style ending such as `.r00`. For a *Season* with a
 format, the number after it decides which episode a link belongs to. A *Movie* puts all links into one release.
 
+The **Type** switch follows the links. It goes to *Movie* when all links belong to one archive or one file (a single
+episode counts as one release) and to *Season* as soon as two different episodes show in the file names, such as
+`S01E05`, `1x05`, `E05`, `Episode 5` or `Folge 5`. When neither is the case, for example with anime names that carry no
+episode marker, it stays where it is. As soon as you press one of its two options yourself, it stays as you set it.
+
 Instead of pasting, drag a text file onto the links field. Every `http` and `https` link in the file is added below
 the links that are already there, whatever else the file holds (headings, comments, text around a link). Links that
 are in the field already are skipped, and so is the same link with `http` instead of `https`, or with the host in
@@ -67,6 +72,12 @@ other capitals, so the same file can be dropped twice. Several files can be drop
 says how many links were added, or that the file held no links, only links that were there already, is larger than
 the limit for links below, or would make the field longer than that limit; the field stays as it is in the last two
 cases. Dragging needs a mouse or a trackpad; on a phone, paste the links.
+
+A `.dlc` file dropped on the field is decoded first (see [Decoding a DLC file](#decoding-a-dlc-file)) and fills in
+what the container holds, as **Add download** does: its links are added like those of a text file, an empty **Name**
+gets the name of the package, its passwords are saved with the download, and the type switch follows the links. If the
+container holds several packages, the first one with links is taken, and a note says so; use **Decode DLC** to pick
+another. One DLC file is decoded at a time.
 
 A download only starts when every link can be assigned. If one cannot, the page says which. It also refuses a second
 download into a folder that is still being filled.
@@ -153,7 +164,8 @@ What is deleted, and when:
 
 ## Passwords
 For every archive, the passwords are tried in this order: the one that already worked for the download, the ones you
-typed (the latest first), then the defaults from `.env`. Only if none of them opens the archive, the download shows
+typed (the latest first), then the defaults from `.env`. Passwords that come from a DLC file are kept with the typed
+ones, in the order of the file, behind the one you typed in the form. Only if none of them opens the archive, the download shows
 **Enter password**, and the unpacking is tried again with what you enter. A password that worked is remembered for the
 rest of that download.
 
@@ -163,3 +175,30 @@ created. After a restart, the container carries on where it was: finished parts 
 downloaded ones are continued, and no link is asked for twice. Progress is written to that file every two seconds and
 when the container stops, so after a crash at most the last two seconds are done again.
 A paused download stays paused until you resume it.
+
+## Decoding a DLC file
+**Decode DLC** in the top bar opens a page that reads a JDownloader container, a `.dlc` file. Drop the file on the frame
+or pick it with **Choose file**. A file that does not end in `.dlc`, is empty or is larger than the limit under the
+button (5 MB) is refused before it is sent. Once the file is decoded, the frame gives way to the result; **Back** brings
+it back, for the next file.
+
+The page shows what the container holds: the header with the program that made it, and every package with its name,
+category, comment, passwords and files, each file with its size and link. Whatever the container does not hold is left
+out. A password is hidden until you press the eye next to it; the button beside the eye copies it. Several passwords
+are listed one below the other.
+
+**Download links** opens the save dialog of the browser with `Downloads.txt` as the name and writes all links, one per
+line and in the order of the container. You can drop that file on the link list of a new download. A browser that has no
+save dialog, or a page opened over plain `http` on the local network, where browsers hide it, just downloads the file. A
+file without a link in the container is left out.
+
+**Add download** opens **New download** with the name of the package and its links filled in; the type switch then
+follows the links, as described above. The passwords of the package are saved with the download and tried before the
+others. A container with several packages has this button on every package. Nothing is
+kept on the server.
+
+A container is encrypted with a key that only the JDownloader key service hands out, so decoding needs one request to
+it. The key part of the file (its last 88 characters, not the links) is sent over HTTPS. The request carries the
+application name and key of the open-source download manager pyLoad, because there is no public way to ask for
+credentials of one's own, so the service sees it as coming from pyLoad. The service may limit requests per address or
+block that name at any time. Then the page shows the answer of the service, and the container is not read.

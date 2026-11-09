@@ -8,6 +8,7 @@ internet.
 | ------------------------------------------- | ----------------------------------------------------------------- |
 | `GET /api/config`                           | Limits, the number of default passwords and the downloads folder. |
 | `POST /api/downloads/analyze`               | Checks a list of links, as the form does while you type.          |
+| `POST /api/dlc/decode`                      | Decodes a DLC container: the file in the form field `file`, answered with its packages and files as JSON. `400` for a file that is not a DLC container, `413` above `dlcBytes` of `/api/config`, `502` or `504` when the key service fails. Every call makes one request to the JDownloader key service, and like the rest of the API it has no authentication. |
 | `POST /api/downloads`                       | Starts a download.                                                |
 | `GET /api/downloads`                        | Lists all downloads.                                              |
 | `GET /api/downloads/{id}`                   | One download with all its episodes and parts.                     |
@@ -31,9 +32,11 @@ internet.
 A download is started like this:
 ```bash
 curl -X POST http://localhost:8080/api/downloads -H "Content-Type: application/json" \
-  -d '{"name": "Frieren", "kind": "Season", "season": 1, "format": null, "password": null, "links": "https://…\nhttps://…"}'
+  -d '{"name": "Frieren", "kind": "Season", "season": 1, "format": null, "password": null, "passwords": [], "links": "https://…\nhttps://…"}'
 ```
-The body of `POST /api/downloads` also takes `"unpack": false`. The default is `true`. With `false`, the episodes stop at
+`passwords` is a list of passwords of at most 127 characters each. They are saved with the download, tried
+after `password` and before the defaults from `.env`; **Add download** on the Decode DLC page fills it from the
+container. The body of `POST /api/downloads` also takes `"unpack": false`. The default is `true`. With `false`, the episodes stop at
 the stage `Downloaded` (and the download at the status `Downloaded`) until `unpack` is called for them. Every episode in
 the answers has `unpack` (what it is set to) and `canChangeUnpack` (whether `auto-unpack` would still be accepted). That
 holds while the episode is fetching links or parts, is paused, has failed or was canceled; a retry then follows the
