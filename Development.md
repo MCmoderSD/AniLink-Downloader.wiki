@@ -2,7 +2,7 @@
 
 | Part     | Address               | Needs                                                             |
 | -------- | --------------------- | ----------------------------------------------------------------- |
-| Backend  | http://localhost:5000 | The .NET 10 SDK and an installed [7-Zip](https://www.7-zip.org/). |
+| Backend  | http://localhost:5000 | The .NET 11 SDK and an installed [7-Zip](https://www.7-zip.org/). |
 | Frontend | http://localhost:4200 | Node 26. Forwards `/api` and `/health` to the backend.            |
 
 Both ports are fixed: the backend gets 5000 from `backend/AniLink.Api/Properties/launchSettings.json`, the frontend

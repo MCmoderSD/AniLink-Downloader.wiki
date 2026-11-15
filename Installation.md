@@ -94,9 +94,9 @@ image. Nothing is pulled. The build runs four stages, and only the last one ends
 | Stage      | Base image                  | What it does                                                                                    |
 | ---------- | --------------------------- | ----------------------------------------------------------------------------------------------- |
 | `frontend` | `node:26-alpine`            | Installs the npm packages and builds the web page. Runs on the CPU of the machine that builds.  |
-| `backend`  | `dotnet/sdk:10.0-alpine`    | Restores the NuGet packages and publishes the API. Runs on the CPU of the machine that builds.  |
+| `backend`  | `dotnet/sdk:11.0-alpine`    | Restores the NuGet packages and publishes the API. Runs on the CPU of the machine that builds.  |
 | `sevenzip` | `alpine:3`                  | Downloads the newest official 7-Zip for the CPU and checks that it reads RAR5.                  |
-| `runtime`  | `dotnet/aspnet:10.0-alpine` | Takes the results of the three, runs as user `1000:1000` and starts the API.                    |
+| `runtime`  | `dotnet/aspnet:11.0-alpine` | Takes the results of the three, runs as user `1000:1000` and starts the API.                    |
 
 The build needs internet access (Docker Hub for the base images, the npm and NuGet registries, and GitHub for 7-Zip).
 The first build takes a few minutes; later ones reuse every layer that did not change, so editing the backend does not
