@@ -24,7 +24,7 @@ internet.
 | `POST /api/downloads/{id}/items/{n}/cancel-unpack` | Stops the unpacking of episode `n`, if it is being unpacked. |
 | `DELETE /api/downloads/{id}/items/{n}`      | Removes episode `n` from the download. Files on disk stay.        |
 | `DELETE /api/downloads/{id}`                | Removes it from the list. Files on disk stay.                     |
-| `GET /api/downloads/stream`                 | Server-Sent Events: `job`, `notice` and `removed` messages.       |
+| `GET /api/downloads/stream`                 | Server-Sent Events: `job`, `notice` and `removed` messages. A `notice` has `announce`, which is `true` for the few that the page also shows as a note in the corner. |
 | `GET /health/live`                          | The process answers.                                              |
 | `GET /health/ready`                         | The downloads folder is writable and 7-Zip works.                 |
 | `GET /health`                               | All checks.                                                       |
@@ -41,5 +41,9 @@ the stage `Downloaded` (and the download at the status `Downloaded`) until `unpa
 the answers has `unpack` (what it is set to) and `canChangeUnpack` (whether `auto-unpack` would still be accepted). That
 holds while the episode is fetching links or parts, is paused, has failed or was canceled; a retry then follows the
 setting. `cancel-unpack` sets `unpack` to `false`, and `unpack` sets it to `true` again.
+
+The progress of a download and of an episode (`links` and `download`) is an object with `done`, `total`, `fraction` and
+`estimated`. `estimated` is `true` while some part has no size yet: Debrid-Link tells it only when the link is created.
+`total` is then worked out from the parts that are known, and the page shows it with a `~` in front.
 
 The container calls `/health/live` itself every 30 seconds, and that is what `healthy` in `docker compose ps` means.

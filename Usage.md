@@ -17,12 +17,20 @@ for the download (size, speed and time left). Below them are the folder it is sa
 | Remove         | always                             | Drops it from the list after asking (stops it if it runs). Files stay. |
 | Show details   | always                             | Opens a row per episode, its parts and the activity log.               |
 
+Debrid-Link tells the size of a part only when it has created the link, so while links are still missing, the size of
+the whole download is not known yet. It is then worked out from the parts that are known and shown with a `~` in front
+(`3.2 GB of ~12 GB`), and so is the time left that rests on it. Both become exact when the last link exists. The same
+holds for an episode, and for the total of a container on the Decode DLC page when some of its files have no size.
+
 **Show details** lists every episode with its own bar and stage. While an episode is being unpacked, its bar also shows
 the time left. 7-Zip reports only the percentage, so the time is worked out from how that percentage moved during the
 last 30 seconds. It appears after a few seconds, and an episode that waits for a free unpacking place has none. A click on *N parts* shows the files of that episode
 with their state (*Waiting for link*, *Creating link*, *Link ready*, *Downloading*, *Downloaded* or *Failed*) and how
-much has arrived. Below the episodes, the activity log keeps the latest messages. Finished files and problems also
-show up as notes in the corner. If the server cannot be reached, an amber strip under the top bar says so on every page.
+much has arrived. Below the episodes, the activity log keeps the latest messages. Only what needs your attention also
+shows up as a note in the corner: a password that is needed (once, not for every episode that asks), an episode that
+failed, and the summary when a download is done or downloaded and waits to be unpacked. At most three notes are shown at
+once. A note leaves by itself after 4 to 12 seconds, later the more serious it is, stays while the pointer or the focus
+is on it, and has a close button. If the server cannot be reached, an amber strip under the top bar says so on every page.
 
 With more than one episode, every row also has its own buttons: **Unpack**, **Retry**, **Pause** or **Resume**,
 **Cancel** and **Remove**, as far as they apply to its state. They act on that one episode, and the rest of the download carries on.
@@ -184,8 +192,9 @@ it back, for the next file.
 
 The page shows what the container holds: the header with the program that made it, and every package with its name,
 category, comment, passwords and files, each file with its size and link. Whatever the container does not hold is left
-out. A password is hidden until you press the eye next to it; the button beside the eye copies it. Several passwords
-are listed one below the other.
+out. The total size, next to the number of packages and files, carries a `~` when some of the files have no size. A
+password is hidden until you press the eye next to it; the button beside the eye copies it. Several passwords are listed
+one below the other.
 
 **Download links** opens the save dialog of the browser with `Downloads.txt` as the name and writes all links, one per
 line and in the order of the container. You can drop that file on the link list of a new download. A browser that has no
