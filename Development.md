@@ -75,10 +75,12 @@ the next fix.
 ## The Docker Hub overview
 The page of the image on Docker Hub shows `OVERVIEW.md` from the root of the repository. The workflow **Docker Hub
 Overview** sets it: a push to the default branch that changes `OVERVIEW.md` publishes the file, and **Run workflow** on
-the Actions tab does the same by hand (on the default branch only). It logs in with the repository variable
-`DOCKERHUB_USERNAME` and the secret `DOCKERHUB_TOKEN`, the same ones the release uses, and stops if the file is larger
-than the 25,000 bytes that Docker Hub takes. If Docker Hub answers 401 or 403, the token may not change the description:
-give it the scope Read, Write and Delete.
+the Actions tab does the same by hand (on the default branch only). It uses the action
+[peter-evans/dockerhub-description](https://github.com/peter-evans/dockerhub-description), pinned to an exact version
+that Dependabot raises like the other actions, with the repository variable `DOCKERHUB_USERNAME` and the secret
+`DOCKERHUB_TOKEN`, the same ones the release uses. Docker Hub takes at most 25,000 bytes: the action cuts a longer file
+and says so in the log. If Docker Hub answers 401 or 403, the token may not change the description: give it the scope
+Read, Write and Delete.
 
 The short line under the title on Docker Hub is not part of this. Change it on Docker Hub itself. The tag table in
 `OVERVIEW.md` names the newest release (`3.3` and `3.3.0` at the moment), so a release changes it together with the
