@@ -71,3 +71,15 @@ A version is released only once: if the image `X.Y.Z` is on Docker Hub, a run fo
 points to. If a run stops before anything is published, fix the cause and use **Re-run failed jobs**, or delete the tag
 with `git push origin --delete X.Y.Z` and tag the newest commit again. Once the images are out, raise the version for
 the next fix.
+
+## The Docker Hub overview
+The page of the image on Docker Hub shows `OVERVIEW.md` from the root of the repository. The workflow **Docker Hub
+Overview** sets it: a push to the default branch that changes `OVERVIEW.md` publishes the file, and **Run workflow** on
+the Actions tab does the same by hand (on the default branch only). It logs in with the repository variable
+`DOCKERHUB_USERNAME` and the secret `DOCKERHUB_TOKEN`, the same ones the release uses, and stops if the file is larger
+than the 25,000 bytes that Docker Hub takes. If Docker Hub answers 401 or 403, the token may not change the description:
+give it the scope Read, Write and Delete.
+
+The short line under the title on Docker Hub is not part of this. Change it on Docker Hub itself. The tag table in
+`OVERVIEW.md` names the newest release (`3.3` and `3.3.0` at the moment), so a release changes it together with the
+version. It is published when that change is merged, a few minutes before the tag creates the images.
